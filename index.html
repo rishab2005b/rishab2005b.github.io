@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Angry Bird Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="sr-only">
+  Angry Birds style game: launch birds from a slingshot to knock down pig structures
+</h2>
+
+<div id="game-wrap">
+  <canvas id="c"></canvas>
+
+  <div id="hud">
+    <div class="hud-box">Score: <span id="score-val">0</span></div>
+    <div class="hud-box">Drag bird to aim · Release to launch</div>
+    <div class="hud-box">Pigs: <span id="pig-val">0</span></div>
+  </div>
+
+  <div id="msg"></div>
+
+  <!-- FIXED: removed duplicate id -->
+  <div id="birds-left"></div>
+
+  <button id="restart-btn" onclick="initGame()">Play Again</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
