@@ -1,31 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Angry Bird Game</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Snake</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+<div class="wrap">
+  <h1>Snake</h1>
 
-<h2 class="sr-only">
-  Angry Birds style game: launch birds from a slingshot to knock down pig structures
-</h2>
-
-<div id="game-wrap">
-  <canvas id="c"></canvas>
-
-  <div id="hud">
-    <div class="hud-box">Score: <span id="score-val">0</span></div>
-    <div class="hud-box">Drag bird to aim · Release to launch</div>
-    <div class="hud-box">Pigs: <span id="pig-val">0</span></div>
+  <!-- Difficulty -->
+  <div class="controls">
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
   </div>
 
-  <div id="msg"></div>
+  <div class="hud">
+    <div class="stat">
+      <span class="stat-label">Score</span>
+      <span class="stat-value" id="scoreEl">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Level</span>
+      <span class="stat-value" id="levelEl">1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Best</span>
+      <span class="stat-value" id="bestEl">0</span>
+    </div>
+  </div>
 
-  <!-- FIXED: removed duplicate id -->
-  <div id="birds-left"></div>
+  <canvas id="c" width="600" height="600"></canvas>
 
-  <button id="restart-btn" onclick="initGame()">Play Again</button>
+  <div class="hint">
+    Arrow Keys / WASD · Space = Pause · ★ = Bonus +50
+  </div>
 </div>
 
 <script src="script.js"></script>

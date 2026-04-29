@@ -1,73 +1,61 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-body { background: transparent; }
-
-#game-wrap {
-  position: relative;
-  width: 100%;
-  font-family: sans-serif;
-  background: linear-gradient(to bottom, #87CEEB 0%, #b0e0ff 55%, #5a9e3a 55%, #4a8a2a 100%);
+body {
+  background: radial-gradient(ellipse at 50% 35%, #0e0e2e 0%, #05050f 70%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
   overflow: hidden;
   user-select: none;
 }
 
-canvas {
-  display: block;
-  width: 100%;
-  cursor: crosshair;
+.wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  color: #00ff96;
+  text-shadow: 0 0 18px rgba(0,255,150,.9), 0 0 50px rgba(0,255,150,.3);
 }
 
-#hud {
-  position: absolute;
-  top: 10px;
-  left: 0;
-  right: 0;
+.hud {
   display: flex;
+  width: 600px;
   justify-content: space-between;
-  padding: 0 16px;
-  pointer-events: none;
+  padding: 0 10px;
 }
 
-.hud-box {
-  background: rgba(0,0,0,0.35);
-  color: #fff;
-  border-radius: 8px;
-  padding: 4px 12px;
-  font-size: 14px;
+.stat { text-align: center; }
+
+.stat-label {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: rgba(0,255,150,.32);
+  text-transform: uppercase;
 }
 
-#msg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0,0,0,0.75);
-  color: #fff;
-  border-radius: 12px;
-  padding: 16px 28px;
-  display: none;
+.stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #00ff96;
+  text-shadow: 0 0 8px rgba(0,255,150,.5);
 }
 
-#restart-btn {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #e25822;
-  color: #fff;
-  border: none;
-  padding: 8px 24px;
-  cursor: pointer;
+canvas {
+  border: 1px solid rgba(0,255,150,.1);
+  border-radius: 6px;
+  box-shadow: 0 0 50px rgba(0,255,150,.1), 0 0 100px rgba(0,80,255,.05);
 }
 
-#restart-btn:hover {
-  background: #c24010;
-}
-
-#birds-left {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  display: flex;
-  gap: 6px;
+.hint {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(0,255,150,.18);
+  text-transform: uppercase;
 }
